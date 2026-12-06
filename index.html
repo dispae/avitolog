@@ -2368,10 +2368,14 @@
       .ft-side { gap: 4px; }
     }
 
-    /* кнопка «Канал в MAX» в нижней панели */
+    /* Каналы в нижней панели */
     .ft-brand { margin-right: auto; }
     .ft { justify-content: flex-start; gap: 12px; }
+    .ft-channels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .ft-chan {
+      --channel-start: #0872d2;
+      --channel-end: #0760bf;
+      --channel-glow: 11, 132, 230;
       position: relative;
       flex: none;
       display: inline-flex;
@@ -2382,20 +2386,21 @@
       margin: 0;
       border-radius: 999px;
       color: #fff;
-      background: linear-gradient(135deg, #0872d2 0%, #0760bf 100%);
-      box-shadow: 0 10px 28px rgba(11,132,230,.38), inset 0 1px 0 rgba(255,255,255,.3);
+      background: linear-gradient(135deg, var(--channel-start), var(--channel-end));
+      box-shadow: 0 10px 28px rgba(var(--channel-glow),.38), inset 0 1px 0 rgba(255,255,255,.3);
       text-decoration: none;
       white-space: nowrap;
       transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .3s ease;
     }
-    .ft-chan:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(11,132,230,.5), inset 0 1px 0 rgba(255,255,255,.36); }
+    .ft-chan--telegram { --channel-start: #087aa9; --channel-end: #085786; --channel-glow: 32, 157, 213; }
+    .ft-chan:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(var(--channel-glow),.5), inset 0 1px 0 rgba(255,255,255,.36); }
     .ft-chan:active { transform: none; }
     .ft-chan-ico { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; }
     .ft-chan-ico .social-icon { display: block; width: 22px; height: 22px; }
     .ft-chan-txt { display: grid; gap: 1px; line-height: 1.05; text-align: left; }
     .ft-chan-txt small { font-size: .74rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
     .ft-chan-txt strong { font-size: 1.05rem; font-weight: 900; letter-spacing: -.01em; }
-    .ft-chan-arr { font-size: 1rem; font-weight: 800; opacity: .9; transition: transform .3s ease; }
+    .ft-chan-arr { margin-left: auto; font-size: 1rem; font-weight: 800; opacity: .9; transition: transform .3s ease; }
     .ft-chan:hover .ft-chan-arr { transform: translate(2px, -2px); }
     .ft .ft-chan:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; border-radius: 999px; }
 
@@ -2405,9 +2410,12 @@
     .ft-chan-txt strong { line-height: 1.05; }
     .ft a.ft-logo:focus-visible { border-radius: 50%; }
 
-    /* телефон: всё в одну строку, кнопка компактная */
+    /* На телефоне каналы и кнопка «Наверх» занимают отдельную строку */
     @media (max-width: 680px) {
-      .ft { gap: 8px; }
+      .ft { flex-wrap: wrap; gap: 10px 8px; }
+      .ft-brand { flex-basis: 100%; }
+      .ft-side { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: 100%; }
+      .ft-channels { gap: 6px; }
       .ft-chan { min-height: 42px; padding: 0 12px 0 6px; gap: 8px; }
       .ft-chan-ico { width: 30px; height: 30px; }
       .ft-chan-ico .social-icon { width: 20px; height: 20px; }
@@ -2490,10 +2498,12 @@
     .cnt { font-variant-numeric: normal; }
     /* ===== Подвал на компьютере: кнопка в нижней панели (вариант 2, утверждён) ===== */
     .nl-dock { display: none; }
-    /* компьютер: кнопка ровно по центру нижней панели, список всплывает вверх */
-    @media (min-width: 961px) {
+    /* На широком экране кнопка ниш находится между подписью и каналами */
+    @media (min-width: 1001px) {
       .ft-nl { display: none; }
-      .nl-dock { display: block; width: auto; position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 3; }
+      .ft { display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); }
+      .ft-side { justify-self: end; }
+      .nl-dock { display: block; width: auto; position: relative; z-index: 3; }
       .nl-dock > .nl-btn { min-height: 44px; font-size: .9rem; background: rgba(255,255,255,.04); white-space: nowrap; }
       .nl-dock .nl-chev { transform: rotate(180deg); }
       .nl-dock[open] .nl-chev { transform: rotate(0deg); }
@@ -2506,7 +2516,7 @@
       .ft-brand { flex: none; white-space: nowrap; }
     }
     /* планшет и узкий ноутбук: отдельной строкой по центру */
-    @media (min-width: 681px) and (max-width: 960px) {
+    @media (min-width: 681px) and (max-width: 1000px) {
       .ft-nl .nl-dd { display: flex; flex-direction: column; align-items: center; }
       .ft-nl .nl-list { justify-content: center; }
     }
@@ -2645,8 +2655,8 @@
       <div class="container hero-inner">
         <div class="hero-copy">
           <h1 id="hero-title">Не каждому бизнесу нужен <span class="hero-accent">авитолог</span></h1>
-          <p class="hero-lead">Если площадка вам не подходит, говорю сразу.</p>
-          <p class="hero-sub">До старта проверю спрос в вашей нише и городе.</p>
+          <p class="hero-lead">Если площадка вам не подходит, говорю сразу</p>
+          <p class="hero-sub">До старта проверю спрос в вашей нише и городе</p>
           <div class="hero-actions hero-z">
             <a href="#quiz" class="hz-cap" data-goal="quiz" data-place="hero"><i aria-hidden="true"></i>Проверить спрос за 1 минуту ↓</a>
             <div class="hz-row">
@@ -2674,7 +2684,7 @@
           <h2 class="section-title" id="cases-title">Реальные кейсы с <span class="hl">цифрами из кабинета</span></h2>
         </div>
         <div class="cm-tools">
-          <p class="cm-note">Нажмите на любой кейс, чтобы открыть статистику из кабинета. Ленту можно листать.</p>
+          <p class="cm-note">Нажмите на любой кейс, чтобы открыть статистику из кабинета. Ленту можно листать</p>
           <button class="cm-pause" type="button" aria-pressed="false"><span class="cm-ic" aria-hidden="true"></span><span class="cm-lbl">Пауза</span></button>
         </div>
       </div>
@@ -2786,7 +2796,7 @@
       </div>
       <div class="container cm-cta" data-reveal>
         <div class="cm-cta-card">
-          <p class="cm-cta-text"><strong>Хотите такие же результаты?</strong><span>Проверю спрос в вашей нише и честно скажу, будут ли заявки.</span></p>
+          <p class="cm-cta-text"><strong>Хотите такие же результаты?</strong><span>Проверю спрос в вашей нише и честно скажу, будут ли заявки</span></p>
           <a class="cm-cta-btn" href="#quiz" data-goal="quiz" data-place="cases" data-quiz-open>Проверить спрос за 1 минуту</a>
         </div>
       </div>
@@ -2809,9 +2819,9 @@
           <p class="kicker">Коротко обо мне</p>
           <h2 class="compact-title" id="intro-title">Авитолог: продвигаю бизнес на Авито как <span class="hl">канал продаж</span></h2>
           <ul class="about-points">
-            <li>Веду продвижение бизнеса на Авито.</li>
-            <li>Показываю кейсы, разборы и изменения площадки.</li>
-            <li>Рассказываю, кто такой авитолог и зачем он нужен бизнесу.</li>
+            <li>Веду продвижение бизнеса на Авито</li>
+            <li>Показываю кейсы, разборы и изменения площадки</li>
+            <li>Рассказываю, кто такой авитолог и зачем он нужен бизнесу</li>
           </ul>
         </div>
 
@@ -2849,7 +2859,7 @@
             <p class="kicker">Дизайн</p>
             <h2 class="section-title" id="works-title">Креативы для Авито, которые я <span class="hl">делаю сам</span></h2>
           </div>
-          <p class="section-note">Фото для объявлений. Нажмите на любое, чтобы увеличить.</p>
+          <p class="section-note">Фото для объявлений. Нажмите на любое, чтобы увеличить</p>
         </div>
         <div class="works-grid">
           <button class="work-tile" type="button" data-work="0" aria-label="Открыть крупнее: PUHTO — мусорные контейнеры"><img data-src="assets/img/work-01-puhto-musornye-konteyner-thumb.webp" data-full="assets/img/work-01-puhto-musornye-konteyner.webp" alt="PUHTO — мусорные контейнеры" decoding="async" width="600" height="450" style="background:url(data:image/webp;base64,UklGRgABAABXRUJQVlA4IPQAAAAQBgCdASoYABIAPrVOokwnJCMiKAqo4BaJbACdMu0A/vABxf0g95k6f+AcjEmDiBB17Y0TIUJ2JEAA/gcyngTXY5YV/fLKYX7R11N2uOSrUZQs92n2Fgpmbd5EKDPOvELWkRC3ArGxTcz7cHq+rgUKybdfZVLbmGk5YC1wvUFLAbmv4ANQbc3yY5QTC5zcKQyAg8mQdEdtaqZltbCM18mkgT+1hKQtg8ruO4RYVCRp+UugIig1UrAVRHhhF848/BJb1L4bD8F/lW3iyPujPCznDNXk/J89/DDcb/ioas+31Jc5OzlCBAOJSi6amYursjf9IAAA) center/cover"><span class="work-chip">Вывоз мусора</span></button>
@@ -2874,24 +2884,24 @@
       <div class="container trust-grid">
         <div data-reveal="left">
           <p class="kicker">Подход</p>
-          <h2 class="trust-quote" id="trust-title">Моя работа как авитолога — чтобы вам <span class="hl">писали клиенты</span>.</h2>
+          <h2 class="trust-quote" id="trust-title">Моя работа как авитолога — чтобы вам <span class="hl">писали клиенты</span></h2>
         </div>
         <div class="principles" data-reveal="right">
           <article class="principle">
             <span class="principle-index">01</span><svg class="principle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
-            <div><h3>Опыт в разных нишах</h3><p>Сравниваю вводные с тем, что уже видел в работе, и не обещаю вслепую.</p></div>
+            <div><h3>Опыт в разных нишах</h3><p>Сравниваю вводные с тем, что уже видел в работе, и не обещаю вслепую</p></div>
           </article>
           <article class="principle">
             <span class="principle-index">02</span><svg class="principle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><rect x="5" y="11" width="3.5" height="7" rx="1"/><rect x="10.25" y="5" width="3.5" height="13" rx="1"/><rect x="15.5" y="9" width="3.5" height="9" rx="1"/></svg>
-            <div><h3>Открытая статистика</h3><p>Готов показать действующие аккаунты и объяснить, откуда берутся цифры.</p></div>
+            <div><h3>Открытая статистика</h3><p>Готов показать действующие аккаунты и объяснить, откуда берутся цифры</p></div>
           </article>
           <article class="principle">
             <span class="principle-index">03</span><svg class="principle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
-            <div><h3>Больше обращений и продаж</h3><p>Моя задача — не просто настроить Авито, а помочь бизнесу получить результат.</p></div>
+            <div><h3>Больше обращений и продаж</h3><p>Моя задача — не просто настроить Авито, а помочь бизнесу получить результат</p></div>
           </article>
           <article class="principle">
             <span class="principle-index">04</span><svg class="principle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-            <div><h3>Честная оценка</h3><p>Если в вашей нише будет сложно получить результат — скажу об этом до старта.</p></div>
+            <div><h3>Честная оценка</h3><p>Если в вашей нише будет сложно получить результат — скажу об этом до старта</p></div>
           </article>
         </div>
       </div>
@@ -2915,8 +2925,8 @@
         <div class="wc-a" id="wc-a">
           <div>
             <p class="kicker">Почему я</p>
-            <h2 class="wc-h2" id="why-title">Частный авитолог.<br><em>Не агентство.</em></h2>
-            <p class="wc-lead">Между вами и результатом никого нет, только я. Что обсудили, то и сделано.</p>
+            <h2 class="wc-h2" id="why-title">Частный авитолог<br><em>Не агентство</em></h2>
+            <p class="wc-lead">Между вами и результатом никого нет, только я. Что обсудили, то и сделано</p>
           </div>
           <div>
             <div class="wc-a-row">
@@ -2928,7 +2938,7 @@
               <span class="wy-link wy-l2" aria-hidden="true"><span class="wy-line"></span><svg class="wy-head" viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2l6.5 6L3 14"/></svg></span>
               <div class="wy-node wy-goal"><span class="wy-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.6 4.6L19 7.4"/></svg></span><span>Заявки</span></div>
             </div>
-            <p class="wc-a-note"><i aria-hidden="true">✓</i><span><b>Реальные аккаунты и цифры.</b></span></p>
+            <p class="wc-a-note"><i aria-hidden="true">✓</i><span><b>Реальные аккаунты и цифры</b></span></p>
           </div>
         </div>
       </div>
@@ -2943,7 +2953,7 @@
             <p class="fc-pill"><span class="fc-live" aria-hidden="true"></span>Отвечаю быстро и по существу</p>
             <h2 id="footer-title">Напишите <span class="fc-kw">ЗАПУСК</span></h2>
           </div>
-          <p class="fc-lead">Проведу мини-консультацию и разберу ваш аккаунт на Авито.</p>
+          <p class="fc-lead">Проведу мини-консультацию и разберу ваш аккаунт на Авито</p>
           <div class="footer-actions" aria-label="Написать Даниилу">
             <a class="footer-contact telegram" href="https://t.me/dispae?text=%D0%97%D0%90%D0%9F%D0%A3%D0%A1%D0%9A" data-goal="tg" data-place="final" target="_blank" rel="noopener noreferrer">
               <span class="footer-contact-icon"><img class="social-icon telegram-icon" src="assets/img/icon-telegram-a0fe0.webp" width="1280" height="1280" alt=""></span>
@@ -3005,7 +3015,10 @@
           </div>
         </details>
         <div class="ft-side">
-          <a class="ft-chan" href="https://max.ru/channel_lidogenerator" data-goal="channel_max" data-place="footer_max" target="_blank" rel="noopener noreferrer" aria-label="Канал Даниила в MAX"><span class="ft-chan-ico" aria-hidden="true"><img class="social-icon max-icon" src="assets/img/icon-max-75523.webp" width="44" height="44" alt=""></span><span class="ft-chan-txt"><small>Канал в</small><strong>MAX</strong></span><span class="ft-chan-arr" aria-hidden="true">↗</span></a>
+          <div class="ft-channels">
+            <a class="ft-chan ft-chan--telegram" href="https://t.me/prostoAvitolog" data-goal="channel" data-place="footer_tg" target="_blank" rel="noopener noreferrer" aria-label="Канал Даниила в Telegram"><span class="ft-chan-ico" aria-hidden="true"><img class="social-icon telegram-icon" src="assets/img/icon-telegram-a0fe0.webp" width="44" height="44" alt=""></span><span class="ft-chan-txt"><small>Канал в</small><strong>Telegram</strong></span><span class="ft-chan-arr" aria-hidden="true">↗</span></a>
+            <a class="ft-chan" href="https://max.ru/channel_lidogenerator" data-goal="channel_max" data-place="footer_max" target="_blank" rel="noopener noreferrer" aria-label="Канал Даниила в MAX"><span class="ft-chan-ico" aria-hidden="true"><img class="social-icon max-icon" src="assets/img/icon-max-75523.webp" width="44" height="44" alt=""></span><span class="ft-chan-txt"><small>Канал в</small><strong>MAX</strong></span><span class="ft-chan-arr" aria-hidden="true">↗</span></a>
+          </div>
           <a class="ft-ico ft-up" href="#main" aria-label="Наверх"><span aria-hidden="true">↑</span></a>
         </div>
       </div>
