@@ -17,7 +17,7 @@
     const sum = d.querySelector('summary');
     if (!sum || !d.querySelector('.nl-list')) return;
     let anim = null, closing = false, dock = false, panel = null;
-    const mode = () => { dock = d.classList.contains('nl-dock') && getComputedStyle(d).position === 'absolute'; panel = d.querySelector(dock ? '.nl-pop' : '.nl-list'); };
+    const mode = () => { dock = d.classList.contains('nl-dock'); panel = d.querySelector(dock ? '.nl-pop' : '.nl-list'); };
     const stop = () => { if (anim && anim.stop) anim.stop(); anim = null; };
     const reset = () => { if (!panel) return; panel.style.height = ''; panel.style.marginTop = ''; panel.style.overflow = ''; panel.style.opacity = ''; panel.style.transform = ''; };
 
