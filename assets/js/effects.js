@@ -279,20 +279,25 @@ float grain=fract(sin(dot(uv,vec2(12.9898,78.233)))*43758.5453+u_time);col+=(gra
         label.setAttribute('aria-hidden', 'true');
         label.innerHTML = letters(label.textContent.trim(), 'fxp-roll-a') + letters(alt, 'fxp-roll-b');
       }
-      if (a.classList.contains('tb-link')) a.insertAdjacentHTML('afterbegin', '<span class="fxp-btn-glow" aria-hidden="true"></span>');
-      host.insertAdjacentHTML('beforeend', SPLASH + '<svg class="fxp-outline" aria-hidden="true"><rect pathLength="1"/></svg>');
+      const inTopbar = a.classList.contains('tb-link');
+      if (inTopbar) {
+        a.insertAdjacentHTML('afterbegin', '<span class="fxp-btn-glow" aria-hidden="true"></span>');
+        host.insertAdjacentHTML('beforeend', SPLASH);
+      }
+      host.insertAdjacentHTML('beforeend', '<svg class="fxp-outline" aria-hidden="true"><rect pathLength="1"/></svg>');
       const fit = () => {
         const r = host.querySelector('.fxp-outline rect'), w = a.offsetWidth + 10, h = a.offsetHeight + 10;
         const rad = Math.min((h - 3) / 2, (parseFloat(getComputedStyle(a).borderTopLeftRadius) || 0) + 4);
         r.setAttribute('x', 1.5); r.setAttribute('y', 1.5); r.setAttribute('width', w - 3); r.setAttribute('height', h - 3); r.setAttribute('rx', rad);
       };
       fit(); new ResizeObserver(fit).observe(a);
+      if (!inTopbar) return;
       const burst = () => { host.classList.remove('fxp-burst'); void host.offsetWidth; host.classList.add('fxp-burst'); };
       a.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') burst(); });
       a.addEventListener('pointerdown', burst);
     };
     document.querySelectorAll('.tb-link').forEach((a) => enhance(a, a.querySelector('span'), 'Подписаться', a));
-    /* Кнопки в последнем блоке обрезают всё, что за краем, поэтому контур и брызги кладём в обёртку */
+    /* Кнопки в последнем блоке обрезают всё, что за краем, поэтому контур кладём в обёртку */
     document.querySelectorAll('.footer-card .footer-contact').forEach((a) => {
       const wrap = document.createElement('span');
       wrap.className = 'fxp-btn-wrap';

@@ -128,12 +128,11 @@
 .fxp-btn-wrap > .footer-contact.fxp-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--fxp-depth), 0 6px 14px -6px rgba(0, 0, 0, .5); transition-duration: .08s; }
 .fxp-btn-wrap { --fxp-acc: #25e07c; }
 .fxp-btn-wrap:has(.max) { --fxp-acc: #ffffff; }
-.fxp-btn-wrap .fxp-outline, .fxp-btn-wrap .fxp-splash { z-index: 0; }
+.fxp-btn-wrap .fxp-outline { z-index: 0; }
 .fxp-btn-wrap:hover .fxp-outline rect { stroke-dashoffset: 0; opacity: 1; }
 .fxp-btn-wrap:hover .fxp-roll-a > span, .fxp-btn-wrap > a:focus-visible .fxp-roll-a > span { transform: translateY(-110%); opacity: 0; }
 .fxp-btn-wrap:hover .fxp-roll-b > span, .fxp-btn-wrap > a:focus-visible .fxp-roll-b > span { transform: none; opacity: 1; }
 .footer-contact strong.fxp-roll, .footer-contact small.fxp-roll { display: block; height: 1.3em; line-height: 1.3em; }
-.fxp-btn-wrap .fxp-splash { width: 140%; }
 
 /* ---------- Телефон ---------- */
 .fxp-shim-off { animation-play-state: paused; }
