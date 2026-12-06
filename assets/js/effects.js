@@ -257,7 +257,7 @@ float grain=fract(sin(dot(uv,vec2(12.9898,78.233)))*43758.5453+u_time);col+=(gra
 
   /* ---------- Кнопки каналов: объём, буквы перекатываются в «Подписаться», контур и брызги ---------- */
   if (C.c && !phone) {
-    const SPLASH = '<svg class="fxp-splash" viewBox="0 0 342 208" fill="none" aria-hidden="true">' + [
+    const splashPaths = [
       'M54.1054 99.7837C54.1054 99.7837 40.0984 90.7874 26.6893 97.6362C13.2802 104.485 1.5 97.6362 1.5 97.6362',
       'M285.273 99.7841C285.273 99.7841 299.28 90.7879 312.689 97.6367C326.098 104.486 340.105 95.4893 340.105 95.4893',
       'M281.133 64.9917C281.133 64.9917 287.96 49.8089 302.934 48.2295C317.908 46.6501 319.712 36.5272 319.712 36.5272|.4',
@@ -270,7 +270,7 @@ float grain=fract(sin(dot(uv,vec2(12.9898,78.233)))*43758.5453+u_time);col+=(gra
       'M112.609 150.528C112.609 150.528 117.401 166.471 107.125 177.476C96.8492 188.481 98.5 194.976 98.5 194.976',
       'M62.2941 64.9917C62.2941 64.9917 55.4671 49.8089 40.4932 48.2295C25.5194 46.6501 23.7159 36.5272 23.7159 36.5272|.4',
       'M62.2941 145.984C62.2941 145.984 55.4671 161.167 40.4932 162.746C25.5194 164.326 23.7159 174.449 23.7159 174.449|.4',
-    ].map((d) => { const [p, o] = d.split('|'); return `<path d="${p}" stroke-width="3" stroke-linecap="round" pathLength="1"${o ? ` stroke-opacity="${o}"` : ''}/>`; }).join('') + '</svg>';
+    ].map((d) => { const [p, o] = d.split('|'); return `<path d="${p}" stroke-width="3" stroke-linecap="round" pathLength="1"${o ? ` stroke-opacity="${o}"` : ''}/>`; }).join('');
     const letters = (t, cls) => `<span class="fxp-roll-line ${cls}">` + chars(t).map((ch, i) => `<span style="--i:${i}">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('') + '</span>';
     const enhance = (a, label, alt, host) => {
       a.classList.add('fxp-btn');
@@ -280,10 +280,9 @@ float grain=fract(sin(dot(uv,vec2(12.9898,78.233)))*43758.5453+u_time);col+=(gra
         label.innerHTML = letters(label.textContent.trim(), 'fxp-roll-a') + letters(alt, 'fxp-roll-b');
       }
       const inTopbar = a.classList.contains('tb-link');
-      if (inTopbar) {
-        a.insertAdjacentHTML('afterbegin', '<span class="fxp-btn-glow" aria-hidden="true"></span>');
-        host.insertAdjacentHTML('beforeend', SPLASH);
-      }
+      if (inTopbar) a.insertAdjacentHTML('afterbegin', '<span class="fxp-btn-glow" aria-hidden="true"></span>');
+      const splashVisibility = inTopbar ? '' : ' visibility="hidden"';
+      host.insertAdjacentHTML('beforeend', `<svg class="fxp-splash" viewBox="0 0 342 208" fill="none" aria-hidden="true"${splashVisibility}>${splashPaths}</svg>`);
       host.insertAdjacentHTML('beforeend', '<svg class="fxp-outline" aria-hidden="true"><rect pathLength="1"/></svg>');
       const fit = () => {
         const r = host.querySelector('.fxp-outline rect'), w = a.offsetWidth + 10, h = a.offsetHeight + 10;
@@ -291,13 +290,12 @@ float grain=fract(sin(dot(uv,vec2(12.9898,78.233)))*43758.5453+u_time);col+=(gra
         r.setAttribute('x', 1.5); r.setAttribute('y', 1.5); r.setAttribute('width', w - 3); r.setAttribute('height', h - 3); r.setAttribute('rx', rad);
       };
       fit(); new ResizeObserver(fit).observe(a);
-      if (!inTopbar) return;
       const burst = () => { host.classList.remove('fxp-burst'); void host.offsetWidth; host.classList.add('fxp-burst'); };
       a.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') burst(); });
       a.addEventListener('pointerdown', burst);
     };
     document.querySelectorAll('.tb-link').forEach((a) => enhance(a, a.querySelector('span'), 'Подписаться', a));
-    /* Кнопки в последнем блоке обрезают всё, что за краем, поэтому контур кладём в обёртку */
+    /* Кнопки в последнем блоке обрезают всё, что за краем, поэтому контур и брызги кладём в обёртку */
     document.querySelectorAll('.footer-card .footer-contact').forEach((a) => {
       const wrap = document.createElement('span');
       wrap.className = 'fxp-btn-wrap';
